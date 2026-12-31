@@ -154,14 +154,14 @@ const CHANGES: LawChange[] = [
 // Các văn bản liên quan về quản lý, kê khai - không thay đổi cách tính thuế.
 const RELATED: { document: string; url: string; note: string }[] = [
   {
-    document: 'Dự thảo Nghị định lương tối thiểu vùng 2027',
-    url: 'https://thuvienphapluat.vn/lao-dong-tien-luong/da-co-bang-luong-toi-thieu-vung-moi-tu-01012027-cho-toan-bo-nguoi-lao-dong-34-tinh-thanh-theo-du-ki-63150.html',
-    note: 'Bộ Nội vụ công bố 20/7/2026, thay thế NĐ 293/2025/NĐ-CP. Dự kiến từ 01/01/2027: vùng I 5.700.000 ₫, vùng II 5.080.000 ₫, vùng III 4.450.000 ₫, vùng IV 4.040.000 ₫ (tăng khoảng 7,3% - 9,2%). CHƯA ban hành chính thức',
+    document: 'Nghị định 399/2026/NĐ-CP',
+    url: 'https://xaydungchinhsach.chinhphu.vn/tu-01-01-2027-luong-toi-thieu-vung-tang-muc-dong-bhxh-bhyt-bhtn-thay-doi-the-nao-11926122517354808.htm',
+    note: 'Ban hành 02/11/2026, hiệu lực 01/01/2027 (thay thế NĐ 293/2025/NĐ-CP). Lương tối thiểu tháng: vùng I 5.700.000 ₫ (27.400 ₫/giờ), vùng II 5.080.000 ₫ (24.400 ₫/giờ), vùng III 4.450.000 ₫ (21.400 ₫/giờ), vùng IV 4.040.000 ₫ (19.400 ₫/giờ). Trần đóng BHTN (20×) tăng lên lần lượt 114 / 101,6 / 89 / 80,8 triệu ₫/tháng; mức hưởng trợ cấp thất nghiệp tối đa (5×) tăng lên 28,5 / 25,4 / 22,25 / 20,2 triệu ₫/tháng',
   },
   {
     document: 'Nghị định 293/2025/NĐ-CP',
     url: 'https://thuvienphapluat.vn/van-ban/Lao-dong-Tien-luong/Nghi-dinh-293-2025-ND-CP-quy-dinh-muc-luong-toi-thieu-lao-dong-lam-viec-theo-hop-dong-lao-dong-665866.aspx',
-    note: 'Mức lương tối thiểu vùng mới từ 1/1/2026, ảnh hưởng trần đóng bảo hiểm thất nghiệp',
+    note: 'Mức lương tối thiểu vùng áp dụng từ 01/01/2026 đến 31/12/2026 (đã được thay thế bởi NĐ 399/2026/NĐ-CP)',
   },
   {
     document: 'Quyết định 1109/QĐ-BTC năm 2026',

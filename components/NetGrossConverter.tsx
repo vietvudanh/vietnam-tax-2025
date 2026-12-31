@@ -13,7 +13,7 @@ interface NetGrossConverterProps {
   onToggleDeduction: () => void;
 }
 
-const MIN_WAGE_SET_ORDER: MinWageSet[] = ['legacy', 'current2026', 'draft2027'];
+const MIN_WAGE_SET_ORDER: MinWageSet[] = ['legacy', 'current2026', 'effective2027'];
 
 const parseAmount = (value: string): number => parseFloat(value.replace(/[^0-9]/g, '')) || 0;
 
@@ -162,13 +162,7 @@ export const NetGrossConverter: React.FC<NetGrossConverterProps> = ({
                 </label>
               ))}
             </div>
-            <p
-              className={`text-xs mt-2 ${
-                minWageSet === 'draft2027'
-                  ? 'text-amber-700 bg-amber-50 border border-amber-100 rounded-lg p-2'
-                  : 'text-slate-400'
-              }`}
-            >
+            <p className="text-xs mt-2 text-slate-400">
               {minWageNote}
             </p>
           </div>

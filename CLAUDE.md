@@ -130,8 +130,8 @@ Do not add a separate period state — two sources of truth for the same thing w
 
 Insurance: BHXH 8% + BHYT 1,5% + BHTN 1%. BHXH/BHYT capped at 20 × mức tham chiếu (2.340.000 ₫);
 BHTN capped at 20 × lương tối thiểu vùng. Three selectable wage sets in `MIN_WAGE_OPTIONS` (App.tsx):
-`legacy` (pre-2026), `current2026` (NĐ 293/2025/NĐ-CP) and `draft2027` (dự thảo, Bộ Nội vụ 20/7/2026 —
-not yet issued, so always label it as a draft in the UI). `getDefaultMinWageSet()` picks the set in
+`legacy` (pre-2026), `current2026` (NĐ 293/2025/NĐ-CP) and `effective2027` (NĐ 399/2026/NĐ-CP,
+issued 02/11/2026, effective 01/01/2027). `getDefaultMinWageSet()` picks the set in
 force on the current date, so the default rolls over on its own; keep `MIN_WAGE_OPTIONS` at module
 scope — an in-component object would give `handleCalculate` a new dependency every render and loop.
 

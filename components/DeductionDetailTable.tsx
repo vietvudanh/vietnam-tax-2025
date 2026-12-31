@@ -92,7 +92,9 @@ export const DeductionDetailTable: React.FC<DeductionDetailTableProps> = ({ peri
               <td className="px-4 py-3"></td>
               <td className="px-4 py-3"></td>
               <td className="px-4 py-3 text-slate-500">
-                Tính trên lương tối đa {formatCurrency(BHXH_MAX_CAP)}
+                Tính trên lương tối đa 20 lần lương tối thiểu vùng
+                <br />
+                <span className="text-xs">(NĐ 399/2026/NĐ-CP từ 01/01/2027: Vùng I tối đa 114 triệu ₫/tháng)</span>
               </td>
             </tr>
             <tr className="bg-blue-100">

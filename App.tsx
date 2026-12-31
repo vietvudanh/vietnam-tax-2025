@@ -18,7 +18,7 @@ import {
   formatCurrency,
   REGIONAL_MIN_WAGE_CURRENT,
   REGIONAL_MIN_WAGE_2026,
-  REGIONAL_MIN_WAGE_2027_DRAFT,
+  REGIONAL_MIN_WAGE_2027,
   EMPLOYER_RATES,
   OLD_CONFIG,
   NEW_CONFIG
@@ -75,20 +75,19 @@ const MIN_WAGE_OPTIONS: Record<
   },
   current2026: {
     map: REGIONAL_MIN_WAGE_2026,
-    label: 'Hiện hành',
-    note: 'Áp dụng mức lương tối thiểu vùng hiện hành (từ 01/01/2026 - Nghị định 293/2025/NĐ-CP) khi tính trần BHTN',
+    label: '2026',
+    note: 'Áp dụng mức lương tối thiểu vùng năm 2026 (01/01/2026 - 31/12/2026, Nghị định 293/2025/NĐ-CP) khi tính trần BHTN',
   },
-  draft2027: {
-    map: REGIONAL_MIN_WAGE_2027_DRAFT,
-    label: 'Dự kiến 2027',
-    note: 'Mức DỰ KIẾN từ 01/01/2027 theo Dự thảo Nghị định thay thế NĐ 293/2025/NĐ-CP (Bộ Nội vụ công bố 20/7/2026) - chưa ban hành chính thức',
+  effective2027: {
+    map: REGIONAL_MIN_WAGE_2027,
+    label: 'Từ 2027',
+    note: 'Áp dụng mức lương tối thiểu vùng từ 01/01/2027 theo Nghị định 399/2026/NĐ-CP (ban hành 02/11/2026) khi tính trần BHTN (20 × lương tối thiểu vùng)',
   },
 };
 
 // Chọn bộ lương tối thiểu vùng theo ngày hiện tại: mỗi mốc tự có hiệu lực khi đến hạn.
-// Mức 2027 mới là dự thảo nên chỉ được chọn mặc định khi đã sang 01/01/2027.
 const getDefaultMinWageSet = (today: Date = new Date()): MinWageSet => {
-  if (today >= new Date(2027, 0, 1)) return 'draft2027';
+  if (today >= new Date(2027, 0, 1)) return 'effective2027';
   if (today >= new Date(2026, 0, 1)) return 'current2026';
   return 'legacy';
 };
@@ -324,7 +323,7 @@ const App: React.FC = () => {
             minWageSetLabels={{
               legacy: MIN_WAGE_OPTIONS.legacy.label,
               current2026: MIN_WAGE_OPTIONS.current2026.label,
-              draft2027: MIN_WAGE_OPTIONS.draft2027.label,
+              effective2027: MIN_WAGE_OPTIONS.effective2027.label,
             }}
             onChangeMinWageSet={setMinWageSet}
             useNewDeduction={useNewDeduction}
@@ -360,7 +359,7 @@ const App: React.FC = () => {
               minWageSetLabels={{
                 legacy: MIN_WAGE_OPTIONS.legacy.label,
                 current2026: MIN_WAGE_OPTIONS.current2026.label,
-                draft2027: MIN_WAGE_OPTIONS.draft2027.label,
+                effective2027: MIN_WAGE_OPTIONS.effective2027.label,
               }}
               onChangeMinWageSet={setMinWageSet}
               period={period}

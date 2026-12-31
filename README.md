@@ -33,7 +33,7 @@ Công cụ tính **Thuế Thu nhập Cá nhân (TNCN) Việt Nam** toàn diện,
 | 🏥 **Medical & Education Deductions** | Giảm trừ chi phí y tế (23tr/năm) và giáo dục - đào tạo (24tr/năm) |
 | 👥 **Demo Profiles** | Tab "Hồ sơ mẫu": 20 hồ sơ người nộp thuế đa dạng (200M/năm, 500M/năm, 1 Tỷ/năm, 100M/tháng, Freelancer, Bác sĩ 2 nguồn thu, Expat, Quỹ hưu trí... kèm góc meme kinh điển: Vozer chuẩn 350M/tháng, Người anh 96 20k USD, Chủ tịch thử lòng...); nạp nhanh vào bộ tính thuế tương ứng theo tháng hoặc theo năm |
 | 🕘 **Law Changelog Tab** | Tab riêng ghi lại lịch sử thay đổi luật thuế TNCN từ Luật 2007 đến nay, có link toàn văn trên Thư Viện Pháp Luật |
-| 📅 **Minimum Wage Sets** | Chọn giữa mức lương tối thiểu vùng trước 2026, hiện hành (NĐ 293/2025) và dự kiến 2027 (dự thảo); mặc định tự chọn theo ngày truy cập |
+| 📅 **Minimum Wage Sets** | Chọn giữa mức lương tối thiểu vùng trước 2026, năm 2026 (NĐ 293/2025) và từ 01/01/2027 (NĐ 399/2026/NĐ-CP); mặc định tự chọn theo ngày truy cập |
 | 🗓️ **Annual Finalization** | Tab "Quyết toán thuế năm": nhập lương tháng + số tháng làm việc + các khoản thưởng một lần, tính thuế cả năm theo biểu thuế năm. Dùng chung dữ liệu nhập với tab theo tháng nên chuyển tab không mất thông tin |
 | 💸 **Tax Refund / Top-up** | So sánh thuế đã tạm khấu trừ 12 tháng với thuế quyết toán để ra số tiền **được hoàn** hoặc **phải nộp thêm** |
 | 📆 **Monthly Withholding Table** | Bảng chi tiết 12 tháng, tự đánh dấu tháng bị tạm khấu trừ cao bất thường (thưởng Tết, lương tháng 13) |
@@ -151,8 +151,8 @@ The calculator implements two rule sets side by side:
 - [Nghị định 253/2026/NĐ-CP](https://thuvienphapluat.vn/van-ban/Thue-Phi-Le-Phi/Nghi-dinh-253-2026-ND-CP-huong-dan-Luat-Thue-thu-nhap-ca-nhan-699193.aspx) - hướng dẫn chi tiết Luật Thuế TNCN 2025
 - [Thông tư 87/2026/TT-BTC](https://thuvienphapluat.vn/van-ban/Thue-Phi-Le-Phi/Thong-tu-87-2026-TT-BTC-huong-dan-Luat-Thue-thu-nhap-ca-nhan-Nghi-dinh-253-2026-ND-CP-713265.aspx) - ngưỡng thu nhập xác định người phụ thuộc (3 triệu đồng/tháng)
 - [Nghị quyết 110/2025/UBTVQH15](https://thuvienphapluat.vn/van-ban/Thue-Phi-Le-Phi/Nghi-quyet-110-2025-UBTVQH15-muc-giam-tru-gia-canh-thue-thu-nhap-ca-nhan-665865.aspx) - mức giảm trừ gia cảnh áp dụng từ kỳ tính thuế 2026
-- [Nghị định 293/2025/NĐ-CP](https://thuvienphapluat.vn/van-ban/Lao-dong-Tien-luong/Nghi-dinh-293-2025-ND-CP-quy-dinh-muc-luong-toi-thieu-lao-dong-lam-viec-theo-hop-dong-lao-dong-665866.aspx) - lương tối thiểu vùng từ 01/01/2026
-- [Dự thảo Nghị định lương tối thiểu vùng 2027](https://thuvienphapluat.vn/lao-dong-tien-luong/da-co-bang-luong-toi-thieu-vung-moi-tu-01012027-cho-toan-bo-nguoi-lao-dong-34-tinh-thanh-theo-du-ki-63150.html) - Bộ Nội vụ công bố 20/7/2026, **chưa ban hành chính thức**
+- [Nghị định 293/2025/NĐ-CP](https://thuvienphapluat.vn/van-ban/Lao-dong-Tien-luong/Nghi-dinh-293-2025-ND-CP-quy-dinh-muc-luong-toi-thieu-lao-dong-lam-viec-theo-hop-dong-lao-dong-665866.aspx) - lương tối thiểu vùng năm 2026 (01/01/2026 - 31/12/2026)
+- [Nghị định 399/2026/NĐ-CP](https://xaydungchinhsach.chinhphu.vn/tu-01-01-2027-luong-toi-thieu-vung-tang-muc-dong-bhxh-bhyt-bhtn-thay-doi-the-nao-11926122517354808.htm) - lương tối thiểu vùng từ 01/01/2027 (ban hành 02/11/2026, thay thế NĐ 293/2025/NĐ-CP)
 
 Xem đầy đủ dòng thời gian thay đổi luật trong tab **"Lịch sử thay đổi luật"** của ứng dụng.
 

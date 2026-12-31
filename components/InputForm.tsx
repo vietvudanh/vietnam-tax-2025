@@ -37,7 +37,7 @@ interface InputFormProps {
 
 const parseAmount = (value: string): number => parseFloat(value.replace(/[^0-9]/g, '')) || 0;
 
-const MIN_WAGE_SET_ORDER: MinWageSet[] = ['legacy', 'current2026', 'draft2027'];
+const MIN_WAGE_SET_ORDER: MinWageSet[] = ['legacy', 'current2026', 'effective2027'];
 
 /** 1..12 - dùng cho select số tháng làm việc và tháng chi trả thưởng */
 const MONTH_OPTIONS: number[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
@@ -601,13 +601,7 @@ export const InputForm: React.FC<InputFormProps> = ({
               </label>
             ))}
           </div>
-          <p
-            className={`text-xs mt-2 ${
-              minWageSet === 'draft2027'
-                ? 'text-amber-700 bg-amber-50 border border-amber-100 rounded-lg p-2'
-                : 'text-slate-400'
-            }`}
-          >
+          <p className="text-xs mt-2 text-slate-400">
             {minWageNote}
           </p>
         </div>

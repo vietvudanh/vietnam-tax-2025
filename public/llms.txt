@@ -37,7 +37,7 @@
 ### Compulsory Employee Insurance Rates (2026)
 - **Total Employee Rate**: **10.5%** = Social Insurance (BHXH 8%) + Health Insurance (BHYT 1.5%) + Unemployment Insurance (BHTN 1%).
 - **BHXH & BHYT Salary Cap**: 20 × Reference/Base Salary (2,340,000 VND) = **46,800,000 VND/month** (max BHXH+BHYT = 4,446,000 VND/month).
-- **BHTN Salary Cap**: 20 × Regional Minimum Wage (Under Decree 293/2025/NĐ-CP from Jan 1, 2026: Region I = 5,310,000 VND → cap 106,200,000 VND; Region II = 4,730,000 VND; Region III = 4,140,000 VND; Region IV = 3,700,000 VND).
+- **BHTN Salary Cap**: 20 × Regional Minimum Wage. Under Decree 293/2025/NĐ-CP (2026): Region I = 5,310,000 VND (cap 106,200,000 VND), II = 4,730,000, III = 4,140,000, IV = 3,700,000 VND. Under Decree 399/2026/NĐ-CP (from Jan 1, 2027): Region I = 5,700,000 VND (cap 114,000,000 VND), II = 5,080,000 (cap 101,600,000), III = 4,450,000 (cap 89,000,000), IV = 4,040,000 VND (cap 80,800,000 VND).
 
 ---
 
@@ -64,6 +64,7 @@
 - **Circular No. 87/2026/TT-BTC**: https://vanban.chinhphu.vn/?docid=218772&pageid=27160
 - **Resolution No. 110/2025/UBTVQH15**: https://thuvienphapluat.vn/van-ban/Thue-Phi-Le-Phi/Nghi-quyet-110-2025-UBTVQH15-muc-giam-tru-gia-canh-thue-thu-nhap-ca-nhan-665865.aspx
 - **Decree No. 293/2025/NĐ-CP (2026 Regional Minimum Wage)**: https://thuvienphapluat.vn/van-ban/Lao-dong-Tien-luong/Nghi-dinh-293-2025-ND-CP-quy-dinh-muc-luong-toi-thieu-lao-dong-lam-viec-theo-hop-dong-lao-dong-665866.aspx
+- **Decree No. 399/2026/NĐ-CP (2027 Regional Minimum Wage, eff. Jan 1, 2027)**: https://xaydungchinhsach.chinhphu.vn/tu-01-01-2027-luong-toi-thieu-vung-tang-muc-dong-bhxh-bhyt-bhtn-thay-doi-the-nao-11926122517354808.htm
 
 ---
 

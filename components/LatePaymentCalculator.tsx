@@ -14,7 +14,7 @@ const parseAmount = (value: string): number => parseFloat(value.replace(/[^0-9]/
 export const LatePaymentCalculator: React.FC = () => {
   const [amountStr, setAmountStr] = useState<string>('2.000.000.000');
   const [fromDateStr, setFromDateStr] = useState<string>('20/1/2020');
-  const [toDateStr, setToDateStr] = useState<string>('20/7/2026');
+  const [toDateStr, setToDateStr] = useState<string>(() => formatVietnamDate(new Date()));
   const [kind, setKind] = useState<LatePaymentKind>('tax');
   const [submitted, setSubmitted] = useState<boolean>(false);
 
@@ -44,8 +44,8 @@ export const LatePaymentCalculator: React.FC = () => {
       <div className="bg-blue-50 border border-blue-100 rounded-xl p-4 text-sm text-blue-900 flex gap-2">
         <CalendarDays className="w-5 h-5 text-blue-600 shrink-0 mt-0.5" />
         <p>
-          Tính tiền chậm nộp theo từng giai đoạn pháp lý. Cách đếm ngày theo công thức thực tế:
-          <strong> từ ngày (bao gồm) đến ngày (không bao gồm)</strong>.
+          Tính tiền chậm nộp theo từng giai đoạn pháp lý (cập nhật <strong>Luật Quản lý thuế 108/2025/QH15</strong> từ 01/07/2026: giữ mức 0,03%/ngày).
+          Cách đếm ngày: <strong>từ ngày (bao gồm) đến ngày (không bao gồm)</strong>.
         </p>
       </div>
 

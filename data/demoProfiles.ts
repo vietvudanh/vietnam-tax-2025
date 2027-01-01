@@ -5,6 +5,7 @@ import {
   MEDICAL_DEDUCTION_CAP_YEAR,
   EDUCATION_DEDUCTION_CAP_YEAR,
   MEAL_ALLOWANCE_CAP_NEW,
+  VOLUNTARY_PENSION_CAP_NEW,
 } from '../types';
 
 export type IncomeTier = 'all' | 'under300m' | '300m_600m' | '600m_1b' | 'over1b';
@@ -24,7 +25,7 @@ export interface DemoProfile {
   monthsWorked: number;
   dependents: number;
   region: Region;
-  customInsuranceSalary: number | null; // null = gross (auto capped at 46.8M)
+  customInsuranceSalary: number | null; // null = gross (auto capped at 50.6M per NĐ 161/2026)
   extra: ExtraIncomeInput;
   bonuses: BonusEntry[];
   highlights: string[];
@@ -97,7 +98,7 @@ export const DEMO_PROFILES: DemoProfile[] = [
     avatarEmoji: '🏭',
     badgeLabel: '180M / Năm (Vùng II)',
     badgeVariant: 'yellow',
-    description: 'Làm việc tại KCN Đồng Nai (Vùng II), lương cơ bản 10 triệu/tháng, làm thêm giờ và ca đêm (trong đó phần tiền lương trả cao hơn thuộc diện miễn thuế TNCN là 5 triệu/tháng theo điểm i khoản 1 Điều 3 TT 111/2013/TT-BTC & Điều 98 BLLĐ), nuôi 1 con nhỏ, ăn ca 1 triệu/tháng.',
+    description: 'Làm việc tại KCN Đồng Nai (Vùng II), lương cơ bản 10 triệu/tháng, làm thêm giờ và ca đêm trong giới hạn BLLĐ là 5 triệu/tháng (được miễn toàn bộ thuế TNCN theo Điều 26 NĐ 253/2026/NĐ-CP), nuôi 1 con nhỏ, ăn ca 1 triệu/tháng.',
     tier: 'under300m',
     monthlyGross: 15_000_000,
     annualGross: 180_000_000,
@@ -303,7 +304,7 @@ export const DEMO_PROFILES: DemoProfile[] = [
     avatarEmoji: '🌐',
     badgeLabel: '1 Tỷ / Năm (Nhiều OT)',
     badgeVariant: 'purple',
-    description: 'Lương 83,3 triệu/tháng bao gồm 10 triệu/tháng tiền lương trả cao hơn do trực đêm và làm thêm giờ (thuộc diện miễn thuế TNCN theo điểm i khoản 1 Điều 3 TT 111/2013), 1 người phụ thuộc, y tế 10 triệu/năm, giáo dục 15 triệu/năm, thưởng dự án 150 triệu.',
+    description: 'Lương 83,3 triệu/tháng bao gồm 10 triệu/tháng lương trực đêm và làm thêm giờ trong giới hạn BLLĐ (miễn toàn bộ thuế TNCN theo Điều 26 NĐ 253/2026/NĐ-CP), 1 người phụ thuộc, y tế 10 triệu/năm, giáo dục 15 triệu/năm, thưởng dự án 150 triệu.',
     tier: '600m_1b',
     monthlyGross: 83_333_333,
     annualGross: 1_150_000_000,
@@ -340,14 +341,14 @@ export const DEMO_PROFILES: DemoProfile[] = [
     avatarEmoji: '👑',
     badgeLabel: '100M / Tháng (1.2 Tỷ/Năm)',
     badgeVariant: 'purple',
-    description: 'Lương 100 triệu/tháng, 2 người phụ thuộc, đóng BHXH/BHYT theo mức trần 20 lần lương cơ sở (46,8 triệu theo NĐ 73/2024, người lao động đóng 10,5% = 4.914.000 ₫), kịch trần y tế 23 triệu và giáo dục 24 triệu, thưởng 200 triệu.',
+    description: 'Lương 100 triệu/tháng, 2 người phụ thuộc, đóng BHXH/BHYT theo mức trần 20 lần mức tham chiếu (50,6 triệu theo NĐ 161/2026, người lao động đóng 10,5% = 5.313.000 ₫), kịch trần y tế 23 triệu và giáo dục 24 triệu, thưởng 200 triệu.',
     tier: 'over1b',
     monthlyGross: 100_000_000,
     annualGross: 1_400_000_000,
     monthsWorked: 12,
     dependents: 2,
     region: 'I',
-    customInsuranceSalary: 46_800_000, // Căn cứ đóng trần BHXH 20 x 2,340,000₫ = 46,8M (trích nộp 10,5%)
+    customInsuranceSalary: 50_600_000, // Căn cứ đóng trần BHXH 20 × 2.530.000₫ = 50,6M (NĐ 161/2026)
     extra: {
       mealAllowance: MEAL_ALLOWANCE_CAP_NEW,
       overtimePay: 0,
@@ -366,7 +367,7 @@ export const DEMO_PROFILES: DemoProfile[] = [
     highlights: [
       'Ngưỡng chịu thuế suất cao nhất 35% được nâng từ 80 triệu lên 100 triệu thu nhập tính thuế',
       'Bậc 2 giảm từ 15% xuống 10%, bậc 3 giảm từ 25% xuống 20%',
-      'Đóng bảo hiểm áp trần 46,8M (người lao động trích đóng 10,5% = 4.914.000 ₫/tháng, phần vượt trần không chịu BHXH)',
+      'Đóng bảo hiểm áp trần 50,6M theo NĐ 161/2026 (người lao động trích đóng 10,5% = 5.313.000 ₫/tháng)',
       'Tiết kiệm hơn 55 triệu VNĐ tiền thuế mỗi năm',
     ],
     suggestedPeriod: 'month',
@@ -378,14 +379,14 @@ export const DEMO_PROFILES: DemoProfile[] = [
     avatarEmoji: '💎',
     badgeLabel: '100M / Tháng (Độc thân)',
     badgeVariant: 'purple',
-    description: 'Lương 100 triệu/tháng, độc thân không người phụ thuộc, đóng bảo hiểm theo mức trần 46,8 triệu, phụ cấp ăn trưa 1,2 triệu, chi phí y tế cao cấp 15 triệu/năm.',
+    description: 'Lương 100 triệu/tháng, độc thân không người phụ thuộc, đóng bảo hiểm theo mức trần 50,6 triệu (NĐ 161/2026), phụ cấp ăn trưa 1,2 triệu, chi phí y tế cao cấp 15 triệu/năm.',
     tier: 'over1b',
     monthlyGross: 100_000_000,
     annualGross: 1_200_000_000,
     monthsWorked: 12,
     dependents: 0,
     region: 'I',
-    customInsuranceSalary: 46_800_000,
+    customInsuranceSalary: 50_600_000,
     extra: {
       mealAllowance: MEAL_ALLOWANCE_CAP_NEW,
       overtimePay: 0,
@@ -395,7 +396,7 @@ export const DEMO_PROFILES: DemoProfile[] = [
     bonuses: [],
     highlights: [
       'Ngay cả khi không có người phụ thuộc, người thu nhập cao vẫn tiết kiệm hơn 30 triệu/năm',
-      'Đóng bảo hiểm chạm trần 46,8 triệu (phần lương trên trần không chịu BHXH)',
+      'Đóng bảo hiểm chạm trần 50,6 triệu theo NĐ 161/2026 (phần lương trên trần không chịu BHXH)',
       'Hưởng lợi toàn diện từ việc rút gọn 7 bậc còn 5 bậc lũy tiến',
     ],
     suggestedPeriod: 'month',
@@ -407,14 +408,14 @@ export const DEMO_PROFILES: DemoProfile[] = [
     avatarEmoji: '🏛️',
     badgeLabel: '150M / Tháng (1.8 Tỷ/Năm)',
     badgeVariant: 'purple',
-    description: 'Lương 150 triệu/tháng, 2 người phụ thuộc, đóng bảo hiểm theo trần quy định 46,8 triệu, giảm trừ tối đa chi phí y tế 23 triệu và giáo dục 24 triệu, thưởng kinh doanh 300 triệu.',
+    description: 'Lương 150 triệu/tháng, 2 người phụ thuộc, đóng bảo hiểm theo trần 50,6 triệu (NĐ 161/2026), giảm trừ tối đa chi phí y tế 23 triệu và giáo dục 24 triệu, thưởng kinh doanh 300 triệu.',
     tier: 'over1b',
     monthlyGross: 150_000_000,
     annualGross: 2_100_000_000,
     monthsWorked: 12,
     dependents: 2,
     region: 'I',
-    customInsuranceSalary: 46_800_000,
+    customInsuranceSalary: 50_600_000,
     extra: {
       mealAllowance: MEAL_ALLOWANCE_CAP_NEW,
       overtimePay: 0,
@@ -432,7 +433,7 @@ export const DEMO_PROFILES: DemoProfile[] = [
     ],
     highlights: [
       'Tiết kiệm kỷ lục trên 65 triệu VNĐ tiền thuế TNCN hàng năm',
-      'Đóng bảo hiểm áp trần 46,8M (người lao động trích đóng 10,5% = 4.914.000 ₫/tháng, phần vượt trần không chịu BHXH)',
+      'Đóng bảo hiểm áp trần 50,6M theo NĐ 161/2026 (người lao động trích đóng 10,5% = 5.313.000 ₫/tháng)',
       'Tỷ lệ thuế hiệu dụng thực tế giảm đáng kể',
       'Minh chứng rõ nét cho sự thông thoáng và kích thích nhân tài của Luật Thuế 2025',
     ],
@@ -503,14 +504,14 @@ export const DEMO_PROFILES: DemoProfile[] = [
     avatarEmoji: '✈️',
     badgeLabel: '120M / Tháng (1.44 Tỷ/Năm)',
     badgeVariant: 'purple',
-    description: 'Chuyên gia nước ngoài làm việc tại Việt Nam, mức lương 120 triệu/tháng, đóng bảo hiểm theo trần 46,8 triệu, chi phí y tế 20 triệu/năm. Minh họa sự khác biệt rất lớn giữa cá nhân không cư trú và cư trú.',
+    description: 'Chuyên gia nước ngoài làm việc tại Việt Nam, mức lương 120 triệu/tháng, đóng bảo hiểm theo trần 50,6 triệu (NĐ 161/2026), chi phí y tế 20 triệu/năm. Minh họa sự khác biệt rất lớn giữa cá nhân không cư trú và cư trú.',
     tier: 'over1b',
     monthlyGross: 120_000_000,
     annualGross: 1_440_000_000,
     monthsWorked: 12,
     dependents: 0,
     region: 'I',
-    customInsuranceSalary: 46_800_000, // Trần BHXH 20 x 2,340,000₫
+    customInsuranceSalary: 50_600_000, // Trần BHXH 20 × 2.530.000₫ (NĐ 161/2026)
     extra: {
       mealAllowance: MEAL_ALLOWANCE_CAP_NEW,
       overtimePay: 0,
@@ -520,19 +521,19 @@ export const DEMO_PROFILES: DemoProfile[] = [
     bonuses: [],
     highlights: [
       'Nếu là cá nhân không cư trú (<183 ngày): chịu thuế khoán phẳng 20% trên toàn bộ thu nhập = 24 triệu VNĐ/tháng (không được giảm trừ gia cảnh hay BHXH)',
-      'Khi là cá nhân cư trú (>=183 ngày): đóng BHXH theo trần 46,8M, áp dụng biểu thuế lũy tiến từng phần và giảm trừ gia cảnh 15,5 triệu/tháng',
+      'Khi là cá nhân cư trú (>=183 ngày): đóng BHXH theo trần 50,6M (NĐ 161/2026), áp dụng biểu thuế lũy tiến 5 bậc và giảm trừ gia cảnh 15,5 triệu/tháng',
       'Tiết kiệm thuế vượt trội khi đủ điều kiện trở thành cá nhân cư trú tại Việt Nam',
     ],
     suggestedPeriod: 'month',
   },
   {
     id: 'profile-voluntary-pension',
-    title: 'Quản lý có đóng Quỹ hưu trí tự nguyện bổ sung',
+    title: 'Quản lý có đóng Quỹ hưu trí tự nguyện / BH nhân thọ',
     role: 'Operations Manager / Product Director',
     avatarEmoji: '🛡️',
-    badgeLabel: '45M / Tháng (Quỹ hưu trí)',
+    badgeLabel: '45M / Tháng (Hưu trí 3M)',
     badgeVariant: 'green',
-    description: 'Lương 45 triệu/tháng, 1 người phụ thuộc, đóng bảo hiểm theo lương, tham gia bảo hiểm hưu trí bổ sung tự nguyện 1 triệu/tháng (12 triệu/năm), chi phí y tế 8 triệu, giáo dục 12 triệu/năm.',
+    description: 'Lương 45 triệu/tháng, 1 người phụ thuộc, đóng bảo hiểm theo lương, tham gia quỹ hưu trí bổ sung tự nguyện / bảo hiểm nhân thọ kịch trần 3 triệu/tháng (36 triệu/năm theo Điều 46 NĐ 253/2026), chi phí y tế 8 triệu, giáo dục 12 triệu/năm.',
     tier: '300m_600m',
     monthlyGross: 45_000_000,
     annualGross: 540_000_000,
@@ -543,12 +544,13 @@ export const DEMO_PROFILES: DemoProfile[] = [
     extra: {
       mealAllowance: MEAL_ALLOWANCE_CAP_NEW,
       overtimePay: 0,
+      voluntaryPension: VOLUNTARY_PENSION_CAP_NEW,
       medicalExpensesYear: 8_000_000,
       educationExpensesYear: 12_000_000,
     },
     bonuses: [],
     highlights: [
-      'Tham gia Quỹ hưu trí tự nguyện được giảm trừ tối đa 1 triệu/tháng (12 triệu/năm) theo điểm đ khoản 1 Điều 9 TT 111/2013/TT-BTC',
+      'Quỹ hưu trí bổ sung, BH hưu trí tự nguyện, BH nhân thọ được giảm trừ tối đa 3 triệu/tháng (36 triệu/năm) theo điểm a khoản 2 Điều 46 NĐ 253/2026 (tăng gấp 3 lần mức cũ 1 triệu/tháng)',
       'Tối ưu hóa thu nhập tính thuế, hạ bậc lũy tiến hợp pháp',
       'Hưởng trọn lợi ích giảm thuế từ mức giảm trừ gia cảnh mới 15,5 triệu và trần bậc 2 nới rộng lên 30 triệu',
     ],
@@ -562,7 +564,7 @@ export const DEMO_PROFILES: DemoProfile[] = [
     badgeLabel: '350M / Tháng (Chuẩn Vozer)',
     badgeVariant: 'purple',
     description:
-      'Huyền thoại chuẩn Vozer làng công nghệ: Lương 350 củ khoai/tháng (~4,2 Tỷ/năm), làm remote cho Big Tech Mỹ, tối về lướt F17 phát card Viettel 500k cho anh em. Đóng BHXH kịch trần 50,6 triệu, độc thân, chi phí trị đau lưng thoát vị đĩa đệm kịch trần 23 triệu/năm.',
+      'Huyền thoại chuẩn Vozer làng công nghệ: Lương 350 củ khoai/tháng (~4,2 Tỷ/năm), làm remote cho Big Tech Mỹ, tối về lướt F17 phát card Viettel 500k cho anh em. Đóng BHXH kịch trần 50,6 triệu (NĐ 161/2026), độc thân, chi phí trị đau lưng thoát vị đĩa đệm kịch trần 23 triệu/năm.',
     tier: 'over1b',
     isMeme: true,
     monthlyGross: 350_000_000,
@@ -570,7 +572,7 @@ export const DEMO_PROFILES: DemoProfile[] = [
     monthsWorked: 12,
     dependents: 0,
     region: 'I',
-    customInsuranceSalary: 46_800_000, // Trần BHXH 20 lần mức lương cơ sở (10,5% = 4.914.000 ₫)
+    customInsuranceSalary: 50_600_000, // Trần BHXH 20 × 2.530.000₫ = 50,6M (10,5% = 5.313.000 ₫)
     extra: {
       mealAllowance: MEAL_ALLOWANCE_CAP_NEW,
       overtimePay: 0,
@@ -588,8 +590,8 @@ export const DEMO_PROFILES: DemoProfile[] = [
     ],
     highlights: [
       'Nộp thuế TNCN hơn 106 triệu/tháng (cả năm hơn 1,38 Tỷ VNĐ) - gánh còng lưng ngân sách quốc gia',
-      'Đóng bảo hiểm kịch trần 50,6M (5.313.000 ₫/tháng) nhưng thuế thu nhập vẫn chạm kịch khung 35%',
-      'Tiết kiệm hơn 60 triệu VNĐ tiền thuế/năm theo Luật 2026 nhờ giãn bậc 35% từ 80M lên 100M và 47M giảm trừ y tế/học tập',
+      'Đóng bảo hiểm kịch trần 50,6M (5.313.000 ₫/tháng theo NĐ 161/2026) nhưng thuế thu nhập vẫn chạm kịch khung 35%',
+      'Tiết kiệm hơn 60 triệu VNĐ tiền thuế/năm theo Luật 109/2025 nhờ giãn bậc 35% từ 80M lên 100M và 47M giảm trừ y tế/học tập',
       'Số tiền thuế nộp riêng 1 tháng đủ mua hơn 200 thẻ cào điện thoại 500k phát cho anh em diễn đàn',
     ],
     suggestedPeriod: 'month',
@@ -610,7 +612,7 @@ export const DEMO_PROFILES: DemoProfile[] = [
     monthsWorked: 12,
     dependents: 1,
     region: 'I',
-    customInsuranceSalary: 46_800_000, // Trần BHXH 20 lần mức lương cơ sở (10,5% = 4.914.000 ₫)
+    customInsuranceSalary: 50_600_000, // Trần BHXH 20 × 2.530.000₫ = 50,6M (NĐ 161/2026)
     extra: {
       mealAllowance: MEAL_ALLOWANCE_CAP_NEW,
       overtimePay: 0,

@@ -41,9 +41,15 @@ const TAX_RULES: LatePaymentRule[] = [
   },
   {
     start: makeUtcDate(2020, 7, 1),
+    endExclusive: makeUtcDate(2026, 7, 1),
+    ratePerDay: 0.0003,
+    explanation: 'Từ ngày 1/7/2020 đến 30/6/2026: Tính theo tỷ lệ 0,03%/ngày theo khoản 2 Điều 59 Luật Quản lý thuế số 38/2019/QH14',
+  },
+  {
+    start: makeUtcDate(2026, 7, 1),
     endExclusive: null,
     ratePerDay: 0.0003,
-    explanation: 'Từ ngày 1/7/2020: Mức tính tiền chậm nộp và thời gian tính tiền chậm nộp được quy định theo khoản 2 Điều 59 Luật số 38/2019/QH14 ngày 13/06/2019',
+    explanation: 'Từ ngày 1/7/2026: Tính theo tỷ lệ 0,03%/ngày theo Luật Quản lý thuế 2025 (Luật số 108/2025/QH15) và Nghị định 252/2026/NĐ-CP',
   },
 ];
 

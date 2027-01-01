@@ -17,15 +17,13 @@ import {
   formatCurrency,
   OLD_CONFIG,
   NEW_CONFIG,
-  REGIONAL_MIN_WAGE_2026,
+  REGIONAL_MIN_WAGE_2027,
 } from '../utils/taxCalculator';
 
-// Biểu đồ không có ô chọn vùng nên mặc định lấy vùng I. Vùng chỉ ảnh hưởng tới trần đóng BHTN
-// (20 × lương tối thiểu vùng), tức chỉ bắt đầu tạo chênh lệch từ mức Gross ~99 triệu trở lên
-// và chênh lệch đó chưa tới vài nghìn đồng tiền thuế, không làm đổi hình dáng đường cong.
+// Biểu đồ không có ô chọn vùng nên mặc định lấy vùng I.
 const CHART_REGION = 'I' as const;
-// Dùng lương tối thiểu vùng hiện hành (NĐ 293/2025/NĐ-CP) cho khớp với mặc định của trang tính.
-const CHART_MIN_WAGE = REGIONAL_MIN_WAGE_2026[CHART_REGION];
+// Dùng lương tối thiểu vùng 2027 (NĐ 399/2026/NĐ-CP) & trần BHXH 50,6tr (NĐ 161/2026/NĐ-CP).
+const CHART_MIN_WAGE = REGIONAL_MIN_WAGE_2027[CHART_REGION];
 
 interface ReductionPoint {
   /** Lương Gross, đơn vị triệu đồng (trục X) */

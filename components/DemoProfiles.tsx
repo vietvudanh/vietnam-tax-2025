@@ -30,7 +30,7 @@ import { DEMO_PROFILES, DemoProfile, IncomeTier } from '../data/demoProfiles';
 export interface DemoProfilesProps {
   onApplyProfile: (profile: DemoProfile, targetPeriod: TaxPeriod) => void;
   regionalMinWageMap: Record<Region, number>;
-  useNewDeduction: boolean;
+  baseSalary: number;
 }
 
 /** Tỷ lệ phần trăm giảm thuế so với luật cũ */
@@ -52,7 +52,7 @@ const BADGE_COLOR_MAP: Record<string, string> = {
 export const DemoProfiles: React.FC<DemoProfilesProps> = ({
   onApplyProfile,
   regionalMinWageMap,
-  useNewDeduction,
+  baseSalary,
 }) => {
   const [viewPeriod, setViewPeriod] = useState<TaxPeriod>('month');
   const [tierFilter, setTierFilter] = useState<IncomeTier>('all');
@@ -60,11 +60,8 @@ export const DemoProfiles: React.FC<DemoProfilesProps> = ({
   const [featureFilter, setFeatureFilter] = useState<'all' | 'med_edu' | 'overtime' | 'bonus' | 'meme'>('all');
   const [searchTerm, setSearchTerm] = useState<string>('');
 
-  const personalDeduction = useNewDeduction ? NEW_CONFIG.personalDeduction : OLD_CONFIG.personalDeduction;
-  const dependentDeduction = useNewDeduction ? NEW_CONFIG.dependentDeduction : OLD_CONFIG.dependentDeduction;
-
   // Tính toán trước kết quả thuế cho từng hồ sơ theo cả tháng lẫn năm
-  // So sánh Luật cũ hiện hành (11tr / 4,4tr) với Luật mới 2025 (15,5tr / 6,2tr)
+  // So sánh Luật cũ (11tr / 4,4tr) với Luật hiện hành (15,5tr / 6,2tr, NĐ 253/2026 & NĐ 161/2026)
   const calculatedProfiles = useMemo(() => {
     return DEMO_PROFILES.map((profile) => {
       const minWage = regionalMinWageMap[profile.region];
@@ -77,7 +74,8 @@ export const DemoProfiles: React.FC<DemoProfilesProps> = ({
         OLD_CONFIG.personalDeduction,
         OLD_CONFIG.dependentDeduction,
         minWage,
-        profile.extra
+        profile.extra,
+        baseSalary
       ).oldReg;
 
       const newMonthly = calculateComparison(
@@ -88,7 +86,8 @@ export const DemoProfiles: React.FC<DemoProfilesProps> = ({
         NEW_CONFIG.personalDeduction,
         NEW_CONFIG.dependentDeduction,
         minWage,
-        profile.extra
+        profile.extra,
+        baseSalary
       ).newReg;
 
       const monthlyComparison = {
@@ -110,7 +109,8 @@ export const DemoProfiles: React.FC<DemoProfilesProps> = ({
         },
         OLD_CONFIG.personalDeduction,
         OLD_CONFIG.dependentDeduction,
-        minWage
+        minWage,
+        baseSalary
       ).oldReg;
 
       const newAnnual = calculateAnnualComparison(
@@ -125,7 +125,8 @@ export const DemoProfiles: React.FC<DemoProfilesProps> = ({
         },
         NEW_CONFIG.personalDeduction,
         NEW_CONFIG.dependentDeduction,
-        minWage
+        minWage,
+        baseSalary
       ).newReg;
 
       const annualComparison = {

@@ -25,14 +25,30 @@ const median = (values: number[]): number => {
 };
 
 export const MonthlyBreakdownTable: React.FC<MonthlyBreakdownTableProps> = ({ data, label }) => {
-  const { spikeThreshold, maxWithheld } = useMemo((): { spikeThreshold: number; maxWithheld: number } => {
+  const { spikeThreshold, maxWithheld, totalSalary, totalBonus } = useMemo((): {
+    spikeThreshold: number;
+    maxWithheld: number;
+    totalSalary: number;
+    totalBonus: number;
+  } => {
+    const totalSalaryVal = data.months.reduce((sum: number, m: MonthlyLine) => sum + m.salary, 0);
+    const totalBonusVal = data.months.reduce((sum: number, m: MonthlyLine) => sum + m.bonus, 0);
     const withheldValues: number[] = data.months.map((m: MonthlyLine): number => m.withheldTax);
     const nonZero: number[] = withheldValues.filter((v: number): boolean => v > 0);
     // Không có tháng nào bị khấu trừ -> không đánh dấu, không vẽ thanh (tránh chia cho 0).
-    if (nonZero.length === 0) return { spikeThreshold: Number.POSITIVE_INFINITY, maxWithheld: 0 };
+    if (nonZero.length === 0) {
+      return {
+        spikeThreshold: Number.POSITIVE_INFINITY,
+        maxWithheld: 0,
+        totalSalary: totalSalaryVal,
+        totalBonus: totalBonusVal,
+      };
+    }
     return {
       spikeThreshold: median(nonZero) * SPIKE_MEDIAN_FACTOR,
       maxWithheld: Math.max(...nonZero),
+      totalSalary: totalSalaryVal,
+      totalBonus: totalBonusVal,
     };
   }, [data.months]);
 
@@ -74,8 +90,19 @@ export const MonthlyBreakdownTable: React.FC<MonthlyBreakdownTableProps> = ({ da
                       isEmpty ? 'text-slate-300' : 'text-slate-600'
                     }`}
                   >
-                    <span className="inline-flex items-center gap-1">
-                      T{m.month}
+                    <span className="inline-flex items-center gap-1.5">
+                      <span>T{m.month}</span>
+                      {m.periodTag && !isEmpty && (
+                        <span
+                          className={`text-[10px] font-medium px-1.5 py-0.5 rounded ${
+                            m.month <= 6
+                              ? 'bg-slate-100 text-slate-500'
+                              : 'bg-blue-50 text-blue-700'
+                          }`}
+                        >
+                          {m.periodTag}
+                        </span>
+                      )}
                       {isSpike && (
                         <AlertTriangle
                           className="w-3.5 h-3.5 text-amber-500"
@@ -121,11 +148,13 @@ export const MonthlyBreakdownTable: React.FC<MonthlyBreakdownTableProps> = ({ da
             })}
           </tbody>
           <tfoot>
-            {/* Số liệu lấy thẳng từ kết quả quyết toán, không cộng lại trong component. */}
             <tr className="bg-slate-50 font-bold border-t-2 border-slate-200">
               <th className="px-4 py-3 text-left whitespace-nowrap">Tổng</th>
-              <td className="px-4 py-3 text-right whitespace-nowrap" colSpan={2}>
-                {formatCurrency(data.totalGross)}
+              <td className="px-4 py-3 text-right whitespace-nowrap">
+                {formatCurrency(totalSalary)}
+              </td>
+              <td className="px-4 py-3 text-right whitespace-nowrap text-emerald-700">
+                {formatCurrency(totalBonus)}
               </td>
               <td className="px-4 py-3 text-right whitespace-nowrap text-red-600">
                 {formatCurrency(data.totalInsurance)}

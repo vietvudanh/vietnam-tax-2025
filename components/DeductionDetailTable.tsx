@@ -4,6 +4,8 @@ import { INSURANCE_RATES, LUONG_CO_BAN, BHXH_MAX_CAP, formatCurrency, OLD_CONFIG
 import {
   MEAL_ALLOWANCE_CAP_OLD,
   MEAL_ALLOWANCE_CAP_NEW,
+  VOLUNTARY_PENSION_CAP_OLD,
+  VOLUNTARY_PENSION_CAP_NEW,
   MEDICAL_DEDUCTION_CAP_YEAR,
   EDUCATION_DEDUCTION_CAP_YEAR,
   DEPENDENT_INCOME_THRESHOLD,
@@ -151,9 +153,18 @@ export const DeductionDetailTable: React.FC<DeductionDetailTableProps> = ({ peri
               <td className="px-4 py-3">Lương làm thêm giờ, làm ban đêm</td>
               <td className="px-4 py-3 font-medium text-slate-500">-</td>
               <td className="px-4 py-3 text-slate-500">Chỉ miễn phần chênh lệch</td>
-              <td className="px-4 py-3 text-green-700 font-semibold">Miễn toàn bộ</td>
+              <td className="px-4 py-3 text-green-700 font-semibold">Miễn toàn bộ (trong giới hạn BLLĐ)</td>
               <td className="px-4 py-3 text-slate-500">
-                Điều 26 NĐ 253/2026/NĐ-CP - cần bảng kê giờ làm thêm, làm đêm
+                Điều 26 NĐ 253/2026/NĐ-CP — phần vượt mức quy định BLLĐ vẫn chịu thuế
+              </td>
+            </tr>
+            <tr className="hover:bg-slate-50">
+              <td className="px-4 py-3">Quỹ hưu trí bổ sung / tự nguyện / BH nhân thọ</td>
+              <td className="px-4 py-3 font-medium text-slate-500">-</td>
+              <td className="px-4 py-3 text-slate-500">{formatCurrency(VOLUNTARY_PENSION_CAP_OLD)}</td>
+              <td className="px-4 py-3 text-green-700 font-semibold">{formatCurrency(VOLUNTARY_PENSION_CAP_NEW)}</td>
+              <td className="px-4 py-3 text-slate-500">
+                /người/tháng — điểm a khoản 2 Điều 46 NĐ 253/2026/NĐ-CP (tối đa 36tr/năm)
               </td>
             </tr>
             <tr className="hover:bg-slate-50">
@@ -162,7 +173,7 @@ export const DeductionDetailTable: React.FC<DeductionDetailTableProps> = ({ peri
               <td className="px-4 py-3 text-slate-500">Không có</td>
               <td className="px-4 py-3 text-green-700 font-semibold">{formatCurrency(MEDICAL_DEDUCTION_CAP_YEAR)}</td>
               <td className="px-4 py-3 text-slate-500">
-                /năm - tại cơ sở y tế trong nước, trong danh mục BHYT chi trả
+                /năm — tại cơ sở y tế trong nước, danh mục BHYT (phải tự quyết toán năm)
               </td>
             </tr>
             <tr className="hover:bg-slate-50">
@@ -171,7 +182,7 @@ export const DeductionDetailTable: React.FC<DeductionDetailTableProps> = ({ peri
               <td className="px-4 py-3 text-slate-500">Không có</td>
               <td className="px-4 py-3 text-green-700 font-semibold">{formatCurrency(EDUCATION_DEDUCTION_CAP_YEAR)}</td>
               <td className="px-4 py-3 text-slate-500">
-                /năm - học phí mầm non đến đại học tại cơ sở trong nước
+                /năm — học phí trong nước (phải tự quyết toán năm — Khoản 3 Điều 51 NĐ 253)
               </td>
             </tr>
             <tr className="hover:bg-slate-50">
@@ -180,14 +191,14 @@ export const DeductionDetailTable: React.FC<DeductionDetailTableProps> = ({ peri
               <td className="px-4 py-3 text-slate-500">{formatCurrency(1_000_000)}</td>
               <td className="px-4 py-3 text-green-700 font-semibold">{formatCurrency(DEPENDENT_INCOME_THRESHOLD)}</td>
               <td className="px-4 py-3 text-slate-500">
-                Bình quân tháng - Thông tư 87/2026/TT-BTC
+                Bình quân tháng — Thông tư 87/2026/TT-BTC
               </td>
             </tr>
 
             {/* Tax Brackets Section */}
             <tr className="bg-orange-50/50">
               <td colSpan={5} className="px-4 py-2 font-semibold text-orange-900">
-                Thuế TNCN lũy tiến (Hiệu lực từ 1/7/2026)
+                Thuế TNCN lũy tiến 5 bậc (Luật 109/2025/QH15 — Áp dụng kỳ thuế 2026–2027)
               </td>
             </tr>
             {/* Đọc thẳng từ NEW_CONFIG để bảng không bao giờ lệch với phép tính */}
@@ -208,10 +219,8 @@ export const DeductionDetailTable: React.FC<DeductionDetailTableProps> = ({ peri
 
       <div className="p-4 bg-amber-50 border-t border-amber-100">
         <p className="text-xs text-amber-800">
-          <strong>Lưu ý:</strong> Nghị định 253/2026/NĐ-CP có hiệu lực từ 1/7/2026. Các quy định về thu nhập từ tiền lương,
-          tiền công của cá nhân cư trú (mức giảm trừ, biểu thuế 5 bậc) áp dụng từ kỳ tính thuế năm 2026;
-          riêng quy định về tiền ăn giữa ca, ăn trưa áp dụng từ 1/7/2026.
-          BHXH được tính trên mức lương tối đa là 20 lần lương cơ bản (46.800.000 VND).
+          <strong>Lưu ý:</strong> Luật 109/2025/QH15 và Nghị định 253/2026/NĐ-CP áp dụng cho tiền lương, tiền công từ kỳ tính thuế 2026;
+          riêng mức tiền ăn giữa ca 1,2tr/tháng và trần đóng BHXH/BHYT {formatCurrency(BHXH_MAX_CAP)} (20 × mức tham chiếu {formatCurrency(LUONG_CO_BAN)} theo NĐ 161/2026/NĐ-CP) áp dụng từ 01/07/2026 và xuyên suốt năm 2027.
         </p>
       </div>
     </div>

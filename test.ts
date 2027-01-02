@@ -27,6 +27,7 @@ import {
 } from './types';
 import { calculateLatePayment, parseVietnamDate } from './utils/latePaymentCalculator';
 import { DEMO_PROFILES } from './data/demoProfiles';
+import { FEEDBACK_EMAIL, buildFeedbackEmail } from './utils/feedbackMail';
 
 const TEST_DIR = path.join(process.cwd(), 'test_requests');
 
@@ -935,6 +936,66 @@ function runDemoProfileTests(): void {
     check('50M net mới', newSide.netIncome, 42_945_000, 1e-5);
     check('50M tiết kiệm tháng', oldSide.taxAmount - newSide.taxAmount, 2_415_000, 1e-5);
     check('50M tiết kiệm năm', (oldSide.taxAmount - newSide.taxAmount) * 12, 28_980_000, 1e-5);
+  });
+
+  runCase('feedback email builder: tạo đúng mailto & Gmail compose tới vietvudanh@gmail.com', () => {
+    if (FEEDBACK_EMAIL !== 'vietvudanh@gmail.com') {
+      throw new Error(`Expected FEEDBACK_EMAIL to be vietvudanh@gmail.com, got ${FEEDBACK_EMAIL}`);
+    }
+
+    const sampleResult = calculateUnifiedMonthly(
+      50_000_000,
+      'grossToNet',
+      1,
+      'I',
+      null,
+      REGIONAL_MIN_WAGE_2027.I,
+      EMPTY_EXTRA_INCOME,
+      BASE_SALARY_2026_H2
+    );
+
+    const built = buildFeedbackEmail({
+      category: 'bug',
+      subject: 'Kiểm tra thuế 50tr',
+      message: 'Kiểm tra mức trần BHXH 50,6 triệu.',
+      senderName: 'Minh',
+      senderContact: 'minh@example.com',
+      rating: 5,
+      includeContext: true,
+      context: {
+        activeTabLabel: 'Tính lương & Thuế',
+        policyPeriod: 'year_2027',
+        mode: 'grossToNet',
+        amount: 50_000_000,
+        dependents: 1,
+        region: 'I',
+        result: sampleResult,
+        pageUrl: 'https://vietvudanh.github.io/vietnam-tax-2025/',
+      },
+    });
+
+    if (built.to !== 'vietvudanh@gmail.com') {
+      throw new Error(`Expected recipient vietvudanh@gmail.com, got ${built.to}`);
+    }
+    if (!built.subject.includes('[Thuế TNCN 2027 - Báo lỗi] Kiểm tra thuế 50tr')) {
+      throw new Error(`Unexpected subject: ${built.subject}`);
+    }
+    if (!built.mailtoUrl.startsWith('mailto:vietvudanh@gmail.com?subject=')) {
+      throw new Error(`Unexpected mailtoUrl: ${built.mailtoUrl}`);
+    }
+    if (!built.gmailUrl.startsWith('https://mail.google.com/mail/?')) {
+      throw new Error(`Unexpected gmailUrl: ${built.gmailUrl}`);
+    }
+    const gmailParams = new URL(built.gmailUrl).searchParams;
+    if (gmailParams.get('to') !== 'vietvudanh@gmail.com') {
+      throw new Error(`Unexpected Gmail "to" param: ${gmailParams.get('to')}`);
+    }
+    if (gmailParams.get('su') !== built.subject) {
+      throw new Error('Gmail subject param mismatch');
+    }
+    if (!built.body.includes('5/5') || !built.body.includes('Minh') || !built.body.includes('Vùng I')) {
+      throw new Error(`Missing expected fields in feedback body:\n${built.body}`);
+    }
   });
 }
 

@@ -7,7 +7,9 @@ import { MonthlyBreakdownTable } from './components/MonthlyBreakdownTable';
 import { OfferComparison } from './components/OfferComparison';
 import { LatePaymentCalculator } from './components/LatePaymentCalculator';
 import { TaxMethodologyAndGuides, AppTabId } from './components/TaxMethodologyAndGuides';
+import { FeedbackModal, FeedbackBanner } from './components/FeedbackModal';
 import { DemoProfile } from './data/demoProfiles';
+import { FEEDBACK_EMAIL, FeedbackCategory, FeedbackContextSnapshot } from './utils/feedbackMail';
 import {
   calculateUnifiedMonthly,
   calculateAnnualLawComparison,
@@ -38,10 +40,21 @@ import {
   Users,
   BookOpen,
   Scale,
+  Mail,
+  MessageSquarePlus,
 } from 'lucide-react';
 
 /** Hai tab đầu dùng chung một khối nhập liệu, chỉ khác kỳ tính thuế của phần kết quả. */
 const CALCULATOR_TABS: AppTabId[] = ['calculator', 'annual'];
+
+const TAB_LABELS: Record<AppTabId, string> = {
+  calculator: 'Tính lương & Thuế',
+  annual: 'Quyết toán năm',
+  offer: 'So sánh Offer',
+  profiles: 'Hồ sơ mẫu',
+  latePayment: 'Tính chậm nộp',
+  guides: 'Luật & Phân tích',
+};
 
 const BLOG_URL = 'https://vietvudanh.substack.com/p/minh-a-tao-trang-tinh-thue-tncn-2026';
 const BLOG_LINK_TEXT = 'Mình đã tạo page này thế nào?';
@@ -258,14 +271,37 @@ const App: React.FC = () => {
     }
   }, [lastFormValues]);
 
-  const trackEvent = (eventName: string) => {
+  const [feedbackOpen, setFeedbackOpen] = useState<boolean>(false);
+  const [feedbackInitialCategory, setFeedbackInitialCategory] = useState<FeedbackCategory>('general');
+
+  const trackEvent = (eventName: string, category: string = GA_EVENT_CATEGORY, label: string = BLOG_LINK_TEXT) => {
     if (typeof window !== 'undefined' && window.gtag) {
       window.gtag('event', eventName, {
-        event_category: GA_EVENT_CATEGORY,
-        event_label: BLOG_LINK_TEXT,
+        event_category: category,
+        event_label: label,
       });
     }
   };
+
+  const handleOpenFeedback = useCallback((category: FeedbackCategory = 'general', source: string = 'button') => {
+    setFeedbackInitialCategory(category);
+    setFeedbackOpen(true);
+    trackEvent('feedback_open', 'feedback', `${source}:${category}`);
+  }, []);
+
+  const feedbackContextSnapshot = useMemo<FeedbackContextSnapshot>(
+    () => ({
+      activeTabLabel: TAB_LABELS[activeTab],
+      policyPeriod,
+      mode: lastFormValues?.mode,
+      amount: lastFormValues?.amount,
+      dependents: lastFormValues?.dependents,
+      region: lastFormValues?.region,
+      result,
+      pageUrl: typeof window !== 'undefined' ? window.location.href : undefined,
+    }),
+    [activeTab, policyPeriod, lastFormValues, result]
+  );
 
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col">
@@ -291,16 +327,27 @@ const App: React.FC = () => {
             </div>
           </div>
 
-          <a
-            href={BLOG_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => trackEvent('top_banner_blog_click')}
-            className="w-full sm:w-auto justify-center flex items-center gap-2 text-xs sm:text-sm font-medium text-blue-700 hover:text-blue-900 transition-colors bg-blue-50 hover:bg-blue-100 px-3.5 py-2 rounded-xl border border-blue-100"
-          >
-            <span>{BLOG_LINK_TEXT}</span>
-            <ExternalLink className="w-3.5 h-3.5" />
-          </a>
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full sm:w-auto">
+            <button
+              type="button"
+              onClick={() => handleOpenFeedback('general', 'header')}
+              className="w-full sm:w-auto justify-center flex items-center gap-2 text-xs sm:text-sm font-bold text-white bg-blue-600 hover:bg-blue-700 active:bg-blue-800 transition-colors px-4 py-2 rounded-xl shadow-sm shadow-blue-600/20 cursor-pointer"
+            >
+              <MessageSquarePlus className="w-4 h-4 shrink-0" />
+              <span>Góp ý / Báo lỗi</span>
+            </button>
+
+            <a
+              href={BLOG_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackEvent('top_banner_blog_click')}
+              className="w-full sm:w-auto justify-center flex items-center gap-2 text-xs sm:text-sm font-medium text-blue-700 hover:text-blue-900 transition-colors bg-blue-50 hover:bg-blue-100 px-3.5 py-2 rounded-xl border border-blue-100"
+            >
+              <span>{BLOG_LINK_TEXT}</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+          </div>
         </div>
       </header>
 
@@ -475,9 +522,11 @@ const App: React.FC = () => {
             )}
           </div>
         </div>
+        {/* Prominent Feedback Callout Banner across all tabs */}
+        <FeedbackBanner onOpenFeedback={(cat) => handleOpenFeedback(cat ?? 'general', 'banner')} />
       </main>
 
-      <footer className="bg-white border-t border-slate-200 mt-10">
+      <footer className="bg-white border-t border-slate-200 mt-10 pb-16 sm:pb-6">
         <div className="max-w-7xl mx-auto px-4 py-6 sm:px-6 lg:px-8 space-y-3">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
             <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-3 gap-y-1">
@@ -502,6 +551,15 @@ const App: React.FC = () => {
               </span>
             </div>
             <div className="flex items-center justify-center flex-wrap gap-3">
+              <button
+                type="button"
+                onClick={() => handleOpenFeedback('general', 'footer')}
+                className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-blue-600 hover:text-blue-800 hover:underline transition-colors cursor-pointer"
+              >
+                <Mail className="w-4 h-4" />
+                <span>Góp ý ({FEEDBACK_EMAIL})</span>
+              </button>
+              <span className="text-slate-300">•</span>
               <a
                 href="/vietnam-tax-2025/llms.txt"
                 target="_blank"
@@ -537,6 +595,30 @@ const App: React.FC = () => {
           </p>
         </div>
       </footer>
+
+      {/* Persistent Floating Action Button (FAB) for obvious feedback access */}
+      <button
+        type="button"
+        onClick={() => handleOpenFeedback('general', 'fab')}
+        aria-label="Mở form gửi góp ý cho tác giả"
+        className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 px-4 py-3 rounded-full bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-bold text-sm shadow-xl shadow-blue-700/30 ring-4 ring-white transition-all hover:scale-105 cursor-pointer"
+      >
+        <span className="relative flex h-2.5 w-2.5">
+          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-300 opacity-75" />
+          <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-400" />
+        </span>
+        <MessageSquarePlus className="w-4 h-4 shrink-0" />
+        <span>Góp ý</span>
+      </button>
+
+      {/* Feedback Modal */}
+      <FeedbackModal
+        isOpen={feedbackOpen}
+        initialCategory={feedbackInitialCategory}
+        onClose={() => setFeedbackOpen(false)}
+        contextSnapshot={feedbackContextSnapshot}
+        onTrackEvent={(eventName, label) => trackEvent(eventName, 'feedback', label ?? '')}
+      />
     </div>
   );
 };
